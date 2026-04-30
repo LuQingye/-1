@@ -14,11 +14,15 @@ import java.util.List;
 public class UserDaoimpl implements UserDao {
     @Override
     public List<String> findAll() {
-        InputStream in = this.getClass().getClassLoader().getResourceAsStream("user.txt");
-        if (in == null) {
-            throw new UserDataAccessException("Resource user.txt not found");
+        try (InputStream inputStream = this.getClass().getClassLoader().getResourceAsStream("user.txt")) {
+            if (inputStream == null) {
+                throw new UserDataAccessException("Resource user.txt not found");
+            }
+            return IoUtil.readLines(inputStream, StandardCharsets.UTF_8, new ArrayList<>());
+        } catch (UserDataAccessException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            throw new UserDataAccessException("Failed to read resource user.txt", ex);
         }
-        ArrayList<String> lines = IoUtil.readLines(in, StandardCharsets.UTF_8,new ArrayList<>());
-        return lines;
     }
 }

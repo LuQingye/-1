@@ -3,7 +3,7 @@ package com.emery.support;
 import com.emery.pojo.User;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 @Component
@@ -25,7 +25,7 @@ public class UserLineParser {
                     parts[2],
                     parts[3],
                     Integer.parseInt(parts[4]),
-                    LocalDate.parse(parts[5], DATE_TIME_FORMATTER)
+                    LocalDateTime.parse(parts[5], DATE_TIME_FORMATTER)
             );
         } catch (RuntimeException ex) {
             throw new UserDataAccessException("Failed to parse user data line: " + line, ex);
